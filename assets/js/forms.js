@@ -70,6 +70,24 @@
     return lines.join("\n");
   }
 
+  /* E-mail the site owner about Quote / Demo / Service requests.
+     Fire-and-forget: the enquiry is already saved in Supabase, so a mail
+     failure must never block or fail the visitor's submission. */
+  function notifyOwner(payload) {
+    var types = ["quote", "demo", "service"];
+    if (!URL || !KEY || types.indexOf(payload.type) === -1) return;
+    var fn = CFG.notifyFunction || "send-enquiry-email";
+    fetch(URL + "/functions/v1/" + fn, {
+      method: "POST",
+      headers: {
+        "apikey": KEY,
+        "Authorization": "Bearer " + KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    }).catch(function () { /* enquiry already saved — mail is best-effort */ });
+  }
+
   function queueOffline(payload) {
     try {
       var q = JSON.parse(localStorage.getItem("technoone_enquiries_queue") || "[]");
@@ -99,7 +117,7 @@
       setStatus(form, "error",
         "Online submission is not configured yet. Your details are saved on this device — please reach us instantly via " +
         '<a href="' + waHref(summaryText(payload)) + '" target="_blank" rel="noopener">WhatsApp</a> or ' +
-        '<a href="mailto:' + (CFG.email || "info@technoone.in") + '">e-mail</a>.');
+        '<a href="mailto:' + (CFG.email || "technowings04@gmail.com") + '">e-mail</a>.');
       return Promise.resolve();
     }
 
@@ -115,6 +133,7 @@
     }).then(function (res) {
       done();
       if (res.ok) {
+        notifyOwner(payload);
         var ref = "TO-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
         setStatus(form, "success",
           "✅ <strong>Thank you, " + (payload.full_name || "") + ".</strong> Your " +

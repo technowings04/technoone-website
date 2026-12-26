@@ -57,6 +57,48 @@ Live project: **technowings Project** (`ogvuqegewxzgrzfquloq`, region `ap-northe
 
 > 🔐 `assets/js/config.js` contains only the **publishable** (public) Supabase key — safe to commit. **Never** add a `service_role` or secret key to this repo.
 
+## E-mail notifications — Quote & Software Demo requests go to your inbox 📧
+
+Flow: visitor submits **Request a Quote / Software Demo / Service** → enquiry saved in
+`technoone_enquiries` → website calls the Supabase Edge Function
+**`send-enquiry-email`** (`supabase/functions/send-enquiry-email/index.ts`) →
+e-mail sent to the owner with all details and **Reply-To = the customer**, so you
+can reply straight from your inbox. Subject examples:
+`New Quote Request - Name (Company)` · `New Software Demo Request - Name (Company)`.
+
+Already configured for you:
+
+- Edge Function `send-enquiry-email` deployed (v3, verified: boots, validates, CORS-ok)
+- Secret `NOTIFY_TO = technowings04@gmail.com` ← **change this to receive mails elsewhere** (comma-separate for multiple inboxes)
+- Secret `GMAIL_USER = technowings04@gmail.com`, `MAIL_FROM_NAME = TechnoOne Website`
+
+Until a sender key is added the function responds `{skipped: true}` and enquiries are
+still saved — nothing breaks. **One-time step to switch on actual mail:**
+
+### Option A — Send via your Gmail (recommended)
+
+1. On the `technowings04@gmail.com` Google account, ensure **2-Step Verification** is on:
+   <https://myaccount.google.com/security> → *2-Step Verification*.
+2. Create an **App Password**: <https://myaccount.google.com/apppasswords> → name it
+   `TechnoOne Website` → copy the 16-character password shown.
+3. In Supabase Dashboard → your project → **Project Settings → Edge Functions → Secrets**
+   (or *Vault/Secrets*), add: **`GMAIL_APP_PASSWORD`** = the 16-character password
+   (spaces are fine — they are stripped automatically).
+4. Submit a test Quote on the website — the notification e-mail should land in your inbox.
+
+> ⚠️ Never share your Google password or App Password in chat, git, or e-mail. The App
+> Password above is the only credential to add, and only inside Supabase Secrets.
+
+### Option B — Send via Resend instead
+
+1. Sign up at <https://resend.com> with the same Gmail address → **API Keys → Create**.
+2. Add secret **`RESEND_API_KEY`** in Supabase (same place as above). The function prefers
+   Resend when present and defaults to `onboarding@resend.dev`, which may send to the
+   account owner's own address; later verify your domain and set **`MAIL_FROM`** to use it.
+
+General enquiries and newsletter signups are saved in Supabase but do **not** send an
+e-mail (only `quote`, `demo` and `service` types notify) — ask if you would like all types.
+
 ## Push this repo to GitHub
 
 This folder is already a git repository with a first commit. To publish it under your GitHub account:

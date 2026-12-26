@@ -13,16 +13,16 @@ window.TECHNOONE = {
   tagline: "Engineering. Technology. Excellence.",
 
   /* --- Contact details (replace with your real business details) --- */
-  phoneDisplay: "+91 98430 12345",
-  phoneHref: "tel:+919843012345",
-  email: "info@technoone.in",
+  phoneDisplay: "+91 91591 62176",
+  phoneHref: "tel:+919159162176",
+  email: "technowings04@gmail.com",
   salesEmail: "sales@technoone.in",
   supportEmail: "support@technoone.in",
   /* WhatsApp number in international format, digits only (country code + number) */
-  whatsappNumber: "919843012345",
+  whatsappNumber: "919159162176",
   addressLines: [
     "TechnoOne Industrial Solutions",
-    "SIDCO Industrial Estate, Tamil Nadu, India"
+    "Chengalpattu, Tamil Nadu, India"
   ],
   hours: "Mon – Sat: 9:00 AM – 6:30 PM IST",
 
@@ -30,5 +30,9 @@ window.TECHNOONE = {
   supabaseUrl: "https://ogvuqegewxzgrzfquloq.supabase.co",
   supabasePublishableKey: "sb_publishable_lIwbZWONB2L5tpWqprI8Lw_escATuFT",
   enquiriesTable: "technoone_enquiries",
-  newsletterTable: "technoone_newsletter"
+  newsletterTable: "technoone_newsletter",
+  /* Edge Function that e-mails the owner on Quote / Demo / Service requests.
+     It reads NOTIFY_TO (and the mail sender keys) from Supabase secrets —
+     see README "E-mail notifications". */
+  notifyFunction: "send-enquiry-email"
 };
