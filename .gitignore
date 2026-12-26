@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Dependencies / build output (static site — none expected, kept for safety)
+node_modules/
+dist/
+build/
+.vercel/
+
+# Local env files — never commit secrets.
+# NOTE: assets/js/config.js intentionally contains only the PUBLIC
+# (publishable) Supabase key, which is safe to commit. Never put a
+# service_role / secret key in this repo.
+.env
+.env.local
+*.local
